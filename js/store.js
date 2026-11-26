@@ -26,6 +26,19 @@ window.Store = (function () {
     return data;
   }
 
+  // 备考回顾需要完整历史。按稳定顺序分页，避免长时间积累后只统计前一页。
+  async function historyRows(table, byDate) {
+    const rows = [];
+    const size = 500;
+    for (let offset = 0; ; offset += size) {
+      let query = db.from(table).select("*");
+      if (byDate) query = query.order("date");
+      const page = await sb(query.order("id").range(offset, offset + size - 1));
+      rows.push(...page);
+      if (page.length < size) return rows;
+    }
+  }
+
   return {
 
     mode: function () { return mode; },
@@ -86,7 +99,7 @@ window.Store = (function () {
 
     async listTasks() {
       if (mode === "local") return cache.tasks.slice();
-      return sb(db.from("tasks").select("*").order("id"));
+      return historyRows("tasks", false);
     },
 
     async addTask(t) {
@@ -266,7 +279,7 @@ window.Store = (function () {
         return cache.drills.slice().sort(
           (a, b) => a.date.localeCompare(b.date) || a.id - b.id);
       }
-      return sb(db.from("drills").select("*").order("date").order("id"));
+      return historyRows("drills", true);
     },
 
     async addDrill(d) {
@@ -300,7 +313,7 @@ window.Store = (function () {
       if (mode === "local") {
         return cache.exams.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
       }
-      return sb(db.from("mock_exams").select("*").order("date").order("id"));
+      return historyRows("mock_exams", true);
     },
 
     async addExam(e) {

@@ -1,0 +1,143 @@
+.np-delivery{--delivery-ink:#312e23;--delivery-red:#822f25;box-sizing:border-box;width:min(410px,calc(100vw - 32px));max-height:92dvh;margin:auto;padding:30px 18px 15px;text-align:center;color-scheme:light;color:var(--delivery-ink);border:1px solid #857861;border-radius:2px;background:#f0ebdb url("newsprint.png") repeat;background-size:176px;box-shadow:0 14px 52px #25221855}
+.np-delivery::backdrop{background:#263229a8;backdrop-filter:blur(3px)}
+body:has(.np-delivery[open]){overflow:hidden}
+.np-delivery h2{margin:0;color:inherit;font:700 clamp(21px,5vw,27px)/1.45 SimSun,"Songti SC",serif;letter-spacing:.09em}
+.np-delivery button{font-family:SimSun,"Songti SC",serif;cursor:pointer}
+.np-delivery button:focus-visible{outline:2px solid var(--delivery-red);outline-offset:4px}
+.np-delivery .np-unfold{display:block;width:100%;margin:0;padding:0 0 3px;color:inherit;background:none;border:0;border-radius:0}
+.np-bundle{position:relative;isolation:isolate;display:block;box-sizing:border-box;width:min(240px,84%);margin:29px auto 23px;transform:rotate(-5deg);background:repeating-linear-gradient(to bottom,#efe8d5 0 5px,#b3ac98 5px 6px);border:1px solid #a19477;box-shadow:1px 2px #eee6d3,2px 3px #9f9278,3px 4px #e4dbc7,7px 10px 12px #55472d44}
+.np-delivery[open] .np-bundle{animation:np-arrive .62s cubic-bezier(.2,.78,.2,1) both}
+.np-cover{position:relative;display:block;padding:11px 14px 13px;background:linear-gradient(to right,transparent 48%,#89785822 49.7%,#fff9e866 50.3%,transparent 54%),url("newsprint.png") repeat #f3eedf;background-size:auto,176px;transform-origin:center top;backface-visibility:hidden}
+.np-cover-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px;border-bottom:3px double var(--delivery-ink);padding-bottom:4px}
+.np-cover-head b{color:var(--delivery-red);font:900 clamp(32px,8vw,47px)/1.12 KaiTi,STKaiti,SimSun,serif;letter-spacing:.06em}
+.np-cover-head small{color:var(--delivery-ink);font:700 11px/1.3 SimSun,serif;white-space:nowrap}
+.np-cover-columns{display:grid;grid-template-columns:1fr 1.65fr 1fr;align-items:center;gap:7px;margin-top:7px}
+.np-cover-columns i{height:36px;background:repeating-linear-gradient(to bottom,#7f7966 0 1px,transparent 1px 5px)}
+.np-cover-columns img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.np-open-label{display:inline-block;padding:8px 22px;background:var(--delivery-red);color:#fff9e8;font:bold 16px/1.45 SimSun,serif;letter-spacing:.07em}
+.np-delivery .np-later{display:inline-block;margin-top:8px;padding:6px 12px;color:#5d584b;background:none;border:0;font-size:14px}
+@keyframes np-arrive{from{opacity:0;transform:translateY(-22px) rotate(-12deg)}to{opacity:1;transform:translateY(0) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.np-delivery[open] .np-bundle{animation:none}}
+
+.eve-recap {
+  --paper:#f3efdf; --ink:#292920; --soft:#535348; --rule:#aaa797; --red:#922d23;
+  --grain:url("newsprint.png");
+  color-scheme:light;box-sizing:border-box;color:var(--ink);background:var(--paper);width:min(1120px,calc(100vw - 32px));max-width:none;max-height:94dvh;
+  margin:auto;padding:0;border:1px solid #a6a18e;border-radius:0;box-shadow:1px 2px #ddd8c6,2px 3px #989484,3px 5px #e6e1ce,0 16px 42px #23231855;
+  font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;text-align:left;overflow:auto;overscroll-behavior:contain;
+}
+.eve-recap *{box-sizing:border-box}.eve-recap [hidden]{display:none!important}
+.eve-recap::backdrop{background:#293830a6;backdrop-filter:blur(4px)}
+body:has(.eve-recap[open]){overflow:hidden}
+.eve-recap :focus-visible{outline:3px solid #ae542e;outline-offset:2px}
+.eve-recap button{background:transparent;color:inherit;border:1px solid var(--rule);border-radius:2px;cursor:pointer;padding:5px 9px;min-height:32px;font:inherit;font-size:12px}
+
+.np-sheet{padding:0 clamp(15px,4vw,46px) 32px;background-image:var(--grain),linear-gradient(to right,#c4b69020,transparent 6%,transparent 46%,#a99b7620 49.8%,#fffbee60 50.2%,transparent 54%,transparent 95%,#bbb08f26);background-size:176px 176px,100% 100%}
+.np-mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 8px;border-bottom:6px double var(--ink)}
+.eve-recap h1,.eve-recap h2,.eve-recap h3{margin:0;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;color:var(--ink)}
+.eve-recap h1{color:#90281f;font:900 clamp(66px,9vw,108px)/1.1 KaiTi,STKaiti,SimSun,serif;letter-spacing:.075em}
+@supports (background-clip:text){
+ .np-mast h1{background:var(--grain) repeat #90281f;background-size:128px;background-clip:text;color:transparent}
+}
+.np-lead figure svg rect,.eve-recap figure polyline,.ev-bar i,.ev-pair i{mix-blend-mode:multiply}
+.np-edition{font:700 19px Georgia,SimSun,serif}
+.np-tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:var(--grain) repeat var(--paper);background-size:176px;padding:3px 0;border-bottom:1px solid var(--ink)}
+.np-nav{display:flex;gap:18px;margin-right:auto}.np-nav a{color:var(--ink);font:600 13px/1.6 SimSun,serif;text-decoration:none}.np-nav a:hover{text-decoration:underline}
+.eve-recap .np-tools button{border:0;color:var(--soft)}.eve-recap .np-close{font:22px/1 Georgia,serif}
+.np-content section{scroll-margin-top:44px}.np-content section>h2{display:flex;align-items:center;gap:12px;margin:18px 0 12px;font-size:22px;letter-spacing:.08em}.np-content section>h2:after{content:"";height:3px;border-block:1px solid var(--ink);flex:1}
+#np-front{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:24px;padding-top:17px}
+.np-lead,.np-story,.np-fortune{min-width:0}
+.np-fortune{align-self:start;border-left:1px solid var(--rule);padding-left:20px}
+.np-calendar{display:flex;flex-direction:column;font-family:SimSun,serif}
+.np-calendar-body{display:flex;flex-direction:column;flex:1;border:1px solid #95503b;border-bottom:0;background:#fffaf037}
+.np-calendar-cap{position:relative;text-align:center;background:#933e2e;color:#fff8e6;padding:15px 5px 6px}
+.np-calendar-cap::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:radial-gradient(ellipse 3px 5px at 50% 0,var(--paper) 86%,transparent 100%) 0 0/16.6667% 9px repeat-x}
+.np-calendar-cap h3{font:900 24px/1.2 SimSun,serif;letter-spacing:.12em;color:inherit}
+.np-calendar-cap time{font-size:13px}.np-calendar-meta{display:flex;flex-wrap:wrap;justify-content:space-around;gap:4px;padding:4px 2px;border-bottom:1px solid var(--rule);font-size:11px}
+.np-day-face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:4px;padding:14px 6px;text-align:center}
+.np-day-rule b{display:inline-grid;place-items:center;border:1px solid currentColor;border-radius:50%;height:27px;width:27px;background:var(--red);color:var(--paper);font-size:18px}
+.np-day-rule:last-child b{background:#40594c}.np-day-rule span{display:block;margin:4px 0 0;font:bold 14px/1.4 SimSun,serif;overflow-wrap:anywhere}
+.np-day-seal{justify-self:center;width:100%;max-width:116px;min-width:0;padding:9px 3px 5px;color:var(--red);border:3px double currentColor;background:linear-gradient(96deg,#bdae8820,transparent 35%,#fffdf23b 66%,#ab9a7622);box-shadow:1px 2px 0 #796b4929}
+.np-day-seal small{display:block;width:fit-content;margin:auto;padding:0 4px 4px;border-bottom:1px solid #ac78658c;font:12px/1.25 SimSun,serif;letter-spacing:.08em}
+.np-day-seal strong{display:block;writing-mode:vertical-rl;margin:7px auto 0;font:900 clamp(34px,3vw,42px)/1.08 KaiTi,STKaiti,SimSun,serif;letter-spacing:.07em}
+.np-osmanthus{display:block;width:100%;height:auto;max-width:100px;margin:1px auto 0;mix-blend-mode:multiply}
+.np-calendar-cap{background-image:var(--grain);background-size:128px}
+.np-day-rule>div{display:grid;gap:6px;margin-top:8px}
+.np-day-rule>div span{margin:0}
+.np-fortune .np-oracles{display:grid;grid-template-columns:1fr 1fr;border-top:3px double #985d46;margin:0 4px 4px}
+.np-fortune .np-oracles>div{display:block;text-align:center;border:0;padding:7px 3px 8px}
+.np-fortune .np-oracles>div+div{border-left:1px solid var(--rule)}
+.np-fortune .np-oracles dt{color:var(--soft);font:12px/1.5 SimSun,serif;letter-spacing:.16em}
+.np-fortune .np-oracles dd{color:var(--ink);margin-top:3px;font:700 19px/1.4 KaiTi,STKaiti,SimSun,serif;letter-spacing:.1em}
+.np-fortune dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.np-ticket-stub{--front:100%;--slope:0rad;--drop:0px;--grip-y:0px;position:relative;isolation:isolate;height:44px;border-top:1px dashed #ad9b83}
+.np-ticket-stub[data-detached="true"]{--front:0%;--drop:5px;--slope:-.01rad;--grip-y:3px}
+.np-paper-fixed,.np-paper-loose{position:absolute;inset:-1px 0 0;display:grid;align-items:center;pointer-events:none;border:1px solid #95503b;border-top:1px dashed #a59880;background:var(--grain) repeat #f5efdf;background-size:176px}
+.np-paper-fixed{clip-path:inset(0 calc(100% - var(--front)) 0 0)}
+.np-paper-loose{clip-path:inset(0 0 0 var(--front));transform-origin:var(--front) 0;transform:translateY(var(--drop)) skewY(var(--slope))}
+.np-paper-loose,.np-paper-fixed{transition:clip-path .2s ease-out,transform .2s ease-out}
+.np-paper-loose::after,.np-paper-fixed::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;background:linear-gradient(135deg,transparent 45%,#b3a083 49%,#e2d3b7 55%,#f1e6d1)}
+.eve-recap .np-paper-grip{position:absolute;right:0;bottom:0;width:48px;height:44px;padding:0;border:0;border-radius:0;background:transparent;touch-action:none;user-select:none;cursor:grab;transform:translateY(var(--grip-y));-webkit-tap-highlight-color:transparent}
+.eve-recap .np-paper-grip:focus-visible{outline-offset:-4px}
+.np-ticket-stub.is-pulling{z-index:1;filter:drop-shadow(0 2px 1px #6d5c3d36)}
+.np-ticket-stub.is-pulling .np-paper-grip{cursor:grabbing}
+.np-ticket-stub.is-pulling span{transition:none}
+@media(prefers-reduced-motion:reduce){.np-paper-loose,.np-paper-fixed{transition:none}}
+.np-ticket-stub>span::before{content:"";display:block;height:16px;width:min(92%,192px);margin:auto;color:#a9775e;
+  --wave:radial-gradient(circle at 50% 100%,transparent 2px,currentColor 2.5px 3px,transparent 3.5px 5.5px,currentColor 6px 6.5px,transparent 7px);
+  background:var(--wave) center bottom/16px 8px repeat-x,var(--wave) calc(50% + 8px) top/16px 8px repeat-x;
+  mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
+.np-columns{columns:3;column-gap:32px;column-rule:1px solid var(--rule)}
+#np-letter{margin-top:12px}
+#np-letter .np-letter-sheet{--margin:clamp(14px,3vw,36px);display:block;width:100%;min-height:160px;margin:0;
+  padding:0 clamp(12px,3vw,32px) 0 calc(var(--margin) + 14px);border:0;border-block:1px solid var(--rule);border-radius:0;
+  color:var(--ink);background:linear-gradient(to right,transparent var(--margin),#a35f4b66 var(--margin) calc(var(--margin) + 1px),transparent 0),
+    repeating-linear-gradient(to bottom,transparent 0 31px,#94876e47 31px 32px),#fffaf027;
+  font:17px/32px "Songti SC",SimSun,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#np-letter .np-letter-sheet{padding-block:16px 24px;background-position:0 0,0 16px}
+#np-letter .np-letter-sheet p{max-width:42em;margin:0 auto}
+#np-letter .np-letter-sheet p+p{margin-top:32px}
+#np-letter .np-letter-sheet strong{display:block;font-size:20px;color:var(--red);letter-spacing:.05em}
+#np-chronicle>h2::after{display:none}
+.np-chron-axis{--axis-y:25px;--turn:12px;margin:12px var(--turn) 0}
+@media(min-width:601px){.np-chron-axis{display:grid;grid-auto-rows:1fr}}
+.np-axis-row{position:relative;display:flex;list-style:none;margin:0;padding:0 0 20px}
+.np-axis-row:nth-child(even){flex-direction:row-reverse}
+.np-axis-row:not(:last-child)::after{content:"";position:absolute;top:var(--axis-y);height:100%;width:var(--turn);box-sizing:content-box;border:1px solid var(--ink);pointer-events:none}
+.np-axis-row:nth-child(odd):not(:last-child)::after{left:100%;border-left:0;border-radius:0 var(--turn) var(--turn) 0}
+.np-axis-row:nth-child(even):not(:last-child)::after{right:100%;border-right:0;border-radius:var(--turn) 0 0 var(--turn)}
+.np-axis-row li{position:relative;flex:1 1 0;min-width:0}
+.np-axis-row li::before{content:"";position:absolute;top:var(--axis-y);left:0;right:0;height:1px;background:var(--ink)}
+.np-axis-row:first-child li:first-child::before,.np-axis-row:last-child:nth-child(even) li:last-child::before{left:50%}
+.np-axis-row:last-child:nth-child(odd) li:last-child::before{right:50%}
+.np-axis-row li::after{content:"";position:absolute;top:calc(var(--axis-y) - 3px);left:50%;width:7px;height:7px;transform:translateX(-50%);background:var(--red);border-radius:50%}
+.np-axis-row time{display:block;text-align:center;font:15px/20px Georgia,serif;font-variant-numeric:tabular-nums}
+.np-axis-notes{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-top:17px;padding:0 3px}
+.np-axis-entry{display:flex;justify-content:center;align-items:flex-start;gap:2px}
+.np-axis-entry span{writing-mode:vertical-rl;white-space:nowrap;font:16px/1.35 SimSun,serif}
+.np-axis-entry b{display:inline-block;writing-mode:horizontal-tb;color:var(--red);font:600 14px/1.4 Georgia,serif}
+.np-nav{flex-wrap:wrap}.np-nav a{white-space:nowrap}
+@media(max-width:600px){.np-content section{scroll-margin-top:98px}.np-tools .np-nav{gap:3px 10px;flex:1 1 190px;min-width:0}}
+.np-columns .np-story{break-inside:avoid;padding:12px 0;border-top:1px solid var(--rule)}
+.np-columns .np-story:first-child{padding-top:0;border:0}
+#np-review .np-columns,#np-briefs .np-columns{columns:2}
+.eve-recap h3{font-size:22px;line-height:1.32;font-weight:900;text-wrap:balance;overflow-wrap:anywhere}
+.np-lead h3{margin-bottom:14px;color:#191c19}.np-lead h3 span{display:block}
+.np-lead .np-line-0{font:900 clamp(28px,3.6vw,44px)/1.22 SimSun,serif}
+.np-lead .np-line-1{margin-top:7px;font:600 clamp(18px,2vw,25px)/1.4 SimSun,serif}
+.np-metric{color:var(--soft);font-size:12px;margin:5px 0}.np-metric strong{font:bold 23px Georgia,SimSun,serif;color:var(--ink)}
+.eve-recap figure{margin:10px 0;color:var(--ink)}
+.eve-recap figcaption{font-size:11px;color:var(--soft);margin:0 0 6px}
+.eve-recap figure svg{display:block;width:100%;height:auto}.eve-recap figure text{font:8px Consolas,monospace;fill:#52584d}
+.ev-key,.ev-key span{display:flex;align-items:center}.ev-key{justify-content:flex-end;flex-wrap:wrap;gap:5px;font-size:10px;margin-top:8px}.ev-key span{gap:2px}.ev-key i,.ev-streak-key::before{width:9px;height:9px;border-radius:2px}.ev-streak-key::before{content:"";border:1.5px solid #a92f23}
+.ev-bars{display:grid;gap:9px}.ev-bar,.ev-pair{display:grid;align-items:center;gap:6px;grid-template-columns:auto minmax(12px,1fr) auto;font-size:11px}.ev-bar b,.ev-pair b{font-weight:500}.ev-bar>div{background:#deded1}.ev-bar i,.ev-pair i{display:block;background:#455f4e;height:5px}.ev-pair{grid-template-columns:1fr auto}.ev-pair>div{grid-column:1/-1;display:grid;gap:2px}.ev-pair i:first-child{background:#a6ad98}
+.ev-share{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px}.ev-share>div{width:100%;height:24px;background:linear-gradient(to right,#455f4e var(--share),#b4b8a8 var(--share))}
+.eve-recap dl{margin:0}.eve-recap dl>div{display:flex;gap:8px;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px dotted var(--rule)}
+.eve-recap dt,.eve-recap dd{margin:0;font-size:12px}.eve-recap dd{font-weight:bold}
+
+.np-lead dl{margin-top:6px;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink)}
+.np-lead dl>div{display:block;padding:5px 8px;border:0;border-right:1px solid var(--rule)}.np-lead dl>div:last-child{border:0}
+.np-lead dd{font:bold 25px/1.35 Georgia,SimSun,serif}
+.np-copy{font:16px/1.65 SimSun,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){.np-columns{columns:2}#np-front{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:15px}.np-fortune{padding-left:12px}}
+@media(max-width:600px){.eve-recap{width:calc(100vw - 8px);max-height:97dvh}.np-sheet{padding-inline:14px}.np-edition{font-size:15px}.np-nav{gap:8px}.np-nav a{font-size:12px}.np-tools{gap:2px;flex-wrap:wrap}.eve-recap .np-tools button{padding:4px}.np-columns,#np-review .np-columns,#np-briefs .np-columns{columns:1}#np-front{display:block}.np-fortune{padding:14px 0 0;border:0}.np-lead dl{grid-template-columns:1fr 1fr}.np-lead dl>div:nth-child(even){border:0}.np-streak-key{font-size:10px}}

@@ -833,6 +833,7 @@
         Store.listBadgeUnlocks(), Store.listVouchers(),
       ]);
 
+    Recap.update({ tasks, drills, exams }, todayHer(), isSup(), Store.mode());
     const herDates = doneDates(tasks, "her");
     const supDates = doneDates(tasks, "sup");
 
