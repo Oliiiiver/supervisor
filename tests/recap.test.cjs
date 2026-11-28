@@ -152,12 +152,17 @@ test("推迟领取或旧版仅弹过窗时保留领取入口，实际展开后�
   data.tasks[0].done=false;
   other.recap.update(data,date,true,"cloud",{claimed:true,offer:true});
   assert.equal(other.opens(),0);
-  assert.equal(other.replay.hidden,true);
-  other.recap.update(data,"2026-11-29",false,"cloud",{claimed:true});
   assert.equal(other.replay.hidden,false);
-  assert.equal(other.opens(),0);
+  assert.equal(other.claim.hidden,true);
   other.replay.onclick();
   assert.equal(other.opens(),1);
+  assert.equal(other.dialogs[0].className,"eve-recap");
+  other.dialogs[0].querySelector(".np-close").onclick();
+  other.recap.update(data,"2026-11-29",false,"cloud",{claimed:true});
+  assert.equal(other.replay.hidden,false);
+  assert.equal(other.opens(),1);
+  other.replay.onclick();
+  assert.equal(other.opens(),2);
 });
 test("跨记录证据保留正确分母，只比较限时，补做单列，排除未来记录", () => {
   const { recap } = setup();

@@ -622,9 +622,9 @@ window.Recap = (() => {
     const reader=!supervisor && today>=eve;
     // 旧版的 "1" 只表示弹过收报窗口，不能据此认定已领取。
     const available=reader && (cleared(data.tasks) || receipt==="1" || receipt==="offered");
-    replay.hidden=!(reader && claimed);
+    replay.hidden=today<eve || !claimed;
     claim.hidden=!available || claimed;
-    if(!reader || (!available && !claimed)){
+    if(!available && replay.hidden){
       pendingOffer=false;
       if(delivery?.open)delivery.close();
       if(dialog?.open)dialog.close();
@@ -648,7 +648,7 @@ window.Recap = (() => {
     if(claimed){
       pendingOffer=false;
       if(delivery?.open)delivery.close();
-      saveClaim();
+      if(!supervisor)saveClaim();
       return;
     }
     pendingOffer=pendingOffer || options.offer===true;
