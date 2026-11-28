@@ -141,3 +141,7 @@ body:has(.eve-recap[open]){overflow:hidden}
 .np-copy{font:16px/1.65 SimSun,serif;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){.np-columns{columns:2}#np-front{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:15px}.np-fortune{padding-left:12px}}
 @media(max-width:600px){.eve-recap{width:calc(100vw - 8px);max-height:97dvh}.np-sheet{padding-inline:14px}.np-edition{font-size:15px}.np-nav{gap:8px}.np-nav a{font-size:12px}.np-tools{gap:2px;flex-wrap:wrap}.eve-recap .np-tools button{padding:4px}.np-columns,#np-review .np-columns,#np-briefs .np-columns{columns:1}#np-front{display:block}.np-fortune{padding:14px 0 0;border:0}.np-lead dl{grid-template-columns:1fr 1fr}.np-lead dl>div:nth-child(even){border:0}.np-streak-key{font-size:10px}}
+.countdown-value { display: flex; align-items: center; gap: 8px; }
+#recap-replay { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 5px; color: var(--ink-2); background: transparent; border: 1px solid transparent; border-radius: 5px; cursor: pointer; }
+#recap-replay svg { width: 23px; height: 23px; }
+#recap-replay:hover, #recap-replay:focus-visible { color: var(--accent); border-color: currentColor; }

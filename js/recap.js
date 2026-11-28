@@ -370,7 +370,7 @@ window.Recap = (() => {
     captions='<text x="44" y="138">'+short(rows[0][0])+'</text><text x="382" y="138" text-anchor="end">'+short(rows.at(-1)[0])+'</text>';
     return svg(395,145);
   }
-  let dialog, pages, latest, shownKey, copy;
+  let dialog, pages, copy;
   let stubDetached = false;
   let refreshAfterPull = false;
   const fortuneFields = [
@@ -607,27 +607,62 @@ window.Recap = (() => {
     delivery.showModal();
   }
 
-  function update(data, today, supervisor, mode) {
+  const claimId="newspaper-2026-11-28";
+  let claimedKey, syncedKey, savingClaim, pendingOffer=false;
+  function update(data, today, supervisor, mode, options={}) {
     if(stopWaiting){stopWaiting();stopWaiting=null;}
     const replay=document.getElementById("recap-replay");
-    const ready=!supervisor && today>=eve && cleared(data.tasks);
-    replay.hidden=!ready;
-    if(!ready){if(delivery?.open)delivery.close();return;}
-    latest=data;replay.onclick=()=>open(stories(latest,today));
-    if(dialog?.open) refreshBook(stories(latest,today));
+    const claim=document.getElementById("recap-claim");
     const key="supervisor-eve-recap-"+eve+"-"+mode;
-    if(today!==eve || shownKey===key)return;
-    try {if(localStorage.getItem(key))return;} catch {}
-    if(dialog?.open || delivery?.open)return;
+    let receipt;
+    try {receipt=localStorage.getItem(key);} catch {}
+    if(options.claimed){claimedKey=key;syncedKey=key;}
+    if(receipt==="claimed")claimedKey=key;
+    const claimed=claimedKey===key;
+    const reader=!supervisor && today>=eve;
+    // 旧版的 "1" 只表示弹过收报窗口，不能据此认定已领取。
+    const available=reader && (cleared(data.tasks) || receipt==="1" || receipt==="offered");
+    replay.hidden=!(reader && claimed);
+    claim.hidden=!available || claimed;
+    if(!reader || (!available && !claimed)){
+      pendingOffer=false;
+      if(delivery?.open)delivery.close();
+      if(dialog?.open)dialog.close();
+      return;
+    }
+    function saveClaim(){
+      if(!options.saveClaim || syncedKey===key || savingClaim)return;
+      savingClaim=options.saveClaim().then(()=>{syncedKey=key;}).catch(console.error)
+        .finally(()=>{savingClaim=null;});
+    }
+    replay.onclick=()=>{if(!replay.hidden)open(stories(data,today));};
+    claim.onclick=()=>{
+      if(claim.hidden)return;
+      open(stories(data,today));
+      claimedKey=key;
+      try {localStorage.setItem(key,"claimed");} catch {}
+      claim.hidden=true;replay.hidden=false;
+      saveClaim();
+    };
+    if(dialog?.open)refreshBook(stories(data,today));
+    if(claimed){
+      pendingOffer=false;
+      if(delivery?.open)delivery.close();
+      saveClaim();
+      return;
+    }
+    pendingOffer=pendingOffer || options.offer===true;
+    if(!pendingOffer || today!==eve || receipt || dialog?.open || delivery?.open)return;
     const blocker=document.querySelector("dialog[open]");
     if(blocker){
-      const retry=()=>update(latest,new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(new Date()),supervisor,mode);
+      const retry=()=>update(data,new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(new Date()),supervisor,mode,options);
       blocker.addEventListener("close",retry,{once:true});
       stopWaiting=()=>blocker.removeEventListener("close",retry);
       return;
     }
-    receive(()=>replay.onclick());shownKey=key;
-    try {localStorage.setItem(key,"1");} catch {}
+    pendingOffer=false;
+    receive(()=>claim.onclick());
+    try {localStorage.setItem(key,"offered");} catch {}
   }
-  return {stories,cleared,open,receive,update,refreshBook};
+  return {stories,cleared,open,receive,update,refreshBook,claimId};
 })();

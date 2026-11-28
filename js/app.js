@@ -220,6 +220,7 @@
     cb.disabled = locked;
     if (locked) cb.title = "今天病着,这项已经替你锁上了";
     cb.addEventListener("change", async function () {
+      const offerNewspaper = cb.checked && t.owner === "her" && t.date === todayHer() && !isSup();
       if (cb.checked) {
         const rect = cb.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
@@ -247,7 +248,7 @@
       } else {
         await Store.setTaskDone(t, false);
       }
-      refresh();
+      refresh(offerNewspaper);
     });
 
     const title = document.createElement("span");
@@ -825,7 +826,7 @@
 
   // ---------- 渲染:学习轨迹 ----------
 
-  async function renderTrack() {
+  async function renderTrack(offerNewspaper) {
     const [tasks, drills, exams, ledger, settings, messages, rewardCountAll, persisted, vouchers] =
       await Promise.all([
         Store.listTasks(), Store.listDrills(), Store.listExams(), Store.listLedger(),
@@ -833,7 +834,11 @@
         Store.listBadgeUnlocks(), Store.listVouchers(),
       ]);
 
-    Recap.update({ tasks, drills, exams }, todayHer(), isSup(), Store.mode());
+    Recap.update({ tasks, drills, exams }, todayHer(), isSup(), Store.mode(), {
+      offer: offerNewspaper === true,
+      claimed: persisted.includes(Recap.claimId),
+      saveClaim: () => Store.addBadgeUnlocks([Recap.claimId]),
+    });
     const herDates = doneDates(tasks, "her");
     const supDates = doneDates(tasks, "sup");
 
@@ -2018,8 +2023,8 @@
 
   // ---------- 启动 ----------
 
-  async function refresh() {
-    await Promise.all([renderPlan(), renderRewards(), renderTrack(), renderBoard()]);
+  async function refresh(offerNewspaper = false) {
+    await Promise.all([renderPlan(), renderRewards(), renderTrack(offerNewspaper), renderBoard()]);
   }
 
   (async function () {

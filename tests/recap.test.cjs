@@ -40,7 +40,7 @@ test("错题少于34的限时模考逐场显示达标短句", () => {
   assert.deepEqual(Array.from(events,e=>e.text),["模考正确率达到目标！","模考正确率达到目标！"]);
 });
 function setup(scripts=["exams","recap"]) {
-  const replay = {}, memory = new Map(), body = { append() {} };
+  const replay = {}, claim = {}, memory = new Map(), body = { append() {} };
   let opens = 0;
   const dialogs=[];
   function makeDialog(){
@@ -48,11 +48,11 @@ function setup(scripts=["exams","recap"]) {
       showModal(){this.open=true;opens++;},close(){this.open=false;this.onclose?.();}};
     dialogs.push(d);return d;
   }
-  const ctx = { document: { body, getElementById: () => replay, querySelector: () => null,
+  const ctx = { document: { body, getElementById: id => id === "recap-replay" ? replay : claim, querySelector: () => null,
     createElement: makeDialog }, localStorage: { getItem: k => memory.get(k), setItem: (k,v) => memory.set(k,v) } };
   ctx.window = ctx;
   for (const name of scripts) vm.runInNewContext(fs.readFileSync(require.resolve("../js/" + name + ".js"), "utf8"), ctx);
-  return { recap: ctx.Recap, store: ctx.Store, replay, dialogs, memory, opens: () => opens };
+  return { recap: ctx.Recap, store: ctx.Store, replay, claim, dialogs, memory, opens: () => opens };
 }
 test("三段定稿在旧预览中也优先显示，且没有编辑入口", () => {
   const {recap,dialogs,memory}=setup(["exams","recap-copy","recap"]);
@@ -71,19 +71,24 @@ test("三段定稿在旧预览中也优先显示，且没有编辑入口", () =>
 test("考前日她的任务全清只送报一次，点击才展开正文，关闭后可重读", () => {
   const { recap, replay, dialogs, opens, memory } = setup();
   const data = { tasks: [], exams: [], drills: [] }, date = "2026-11-28";
-  const update = (today = date, sup = false) => recap.update(data, today, sup, "cloud");
+  const update = (today = date, sup = false, offer = false) => recap.update(data, today, sup, "cloud", {offer});
   update();
   data.tasks.push({ date, owner: "sup", done: false }, { date, owner: "her", done: false });
   update();
   data.tasks[1].done = true;
   update(date, true); update("2026-11-27");
   assert.equal(opens(), 0);
-  update(); update();
+  update();
+  assert.equal(opens(),0);
+  assert.equal(replay.hidden,true);
+  update(date,false,true); update();
   assert.equal(opens(), 1);
+  assert.equal(replay.hidden,true);
   const [delivery]=dialogs;
   assert.match(delivery.innerHTML,/你收到了一份报纸/);
   assert.doesNotMatch(delivery.innerHTML,/np-content|监督员来信/);
   delivery.querySelector(".np-unfold").onclick();
+  assert.equal(replay.hidden,false);
   assert.equal(delivery.open,false);
   const dialog=dialogs[1];
   assert.match(dialog.querySelector(".np-content").innerHTML, /备考活动分布/);
@@ -97,10 +102,11 @@ test("考前日她的任务全清只送报一次，点击才展开正文，关�
   for (const [k,v] of memory) fresh.memory.set(k,v);
   fresh.recap.update(data, date, false, "cloud");
   assert.equal(fresh.opens(), 0);
+  assert.equal(fresh.replay.hidden,false);
 });
-test("删除任务后按28日剩余任务送报，没有剩余任务不触发", async () => {
+test("删除任务后按剩余任务开放领取，监督员和普通浏览都不会自动发报", async () => {
   const date="2026-11-28";
-  const {recap,store,memory,opens}=setup(["exams","recap","store"]);
+  const {recap,store,memory,opens,claim,replay}=setup(["exams","recap","store"]);
   const tasks=[
     {id:1,date,owner:"her",done:true},{id:2,date,owner:"her",done:false},
     {id:3,date,owner:"her",done:false},{id:4,date,owner:"sup",done:false},
@@ -112,13 +118,46 @@ test("删除任务后按28日剩余任务送报，没有剩余任务不触发", 
   await store.deleteTask(2);
   await refresh();
   assert.equal(opens(),0);
+  assert.equal(claim.hidden,true);
   await store.deleteTask(3);
   await refresh(true);
   assert.equal(opens(),0);
+  assert.equal(claim.hidden,true);
   await refresh(); await refresh();
-  assert.equal(opens(),1);
+  assert.equal(opens(),0);
+  assert.equal(claim.hidden,false);
+  assert.equal(replay.hidden,true);
   await store.deleteTask(1);
   assert.equal(recap.cleared(await store.listTasks()),false);
+});
+test("推迟领取或旧版仅弹过窗时保留领取入口，实际展开后才同步领取", async () => {
+  const date="2026-11-28", key="supervisor-eve-recap-"+date+"-cloud";
+  const data={tasks:[{date,owner:"her",done:true}],drills:[],exams:[]};
+  const {recap,replay,claim,dialogs,memory}=setup();
+  let saves=0;
+  const saveClaim=async()=>{saves++;};
+  recap.update(data,date,false,"cloud",{offer:true,saveClaim});
+  dialogs[0].querySelector(".np-later").onclick();
+  assert.equal(replay.hidden,true);
+  assert.equal(claim.hidden,false);
+  assert.equal(saves,0);
+  memory.set(key,"1");
+  recap.update(data,date,false,"cloud",{saveClaim});
+  assert.equal(replay.hidden,true);
+  claim.onclick();
+  assert.equal(replay.hidden,false);
+  assert.equal(memory.get(key),"claimed");
+  assert.equal(saves,1);
+  const other=setup();
+  data.tasks[0].done=false;
+  other.recap.update(data,date,true,"cloud",{claimed:true,offer:true});
+  assert.equal(other.opens(),0);
+  assert.equal(other.replay.hidden,true);
+  other.recap.update(data,"2026-11-29",false,"cloud",{claimed:true});
+  assert.equal(other.replay.hidden,false);
+  assert.equal(other.opens(),0);
+  other.replay.onclick();
+  assert.equal(other.opens(),1);
 });
 test("跨记录证据保留正确分母，只比较限时，补做单列，排除未来记录", () => {
   const { recap } = setup();
