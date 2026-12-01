@@ -72,8 +72,10 @@
 
   const supToggle = $("#supervisor-toggle");
   supToggle.checked = localStorage.getItem("supervisor-mode") === "1";
+  let readerVisit = !supToggle.checked;
   document.body.classList.toggle("supervisor", supToggle.checked);
   supToggle.addEventListener("change", function () {
+    if (supToggle.checked) readerVisit = false;
     document.body.classList.toggle("supervisor", supToggle.checked);
     if (!isSup() && examManageDialog.open && !examManageSaving) examManageDialog.close();
     renderExamTable(currentExams);
@@ -899,6 +901,7 @@
     const feverDay = tHer === SICK_DAY && !isSup();
 
     const ctx = {
+      readerVisit: readerVisit && !isSup(),
       herDoneCount: tasks.filter(t => t.owner === "her" && t.done).length,
       allClearDays: allClearDays(tasks),
       maxAllClearStreak: maxAllClearStreak(tasks),
@@ -928,14 +931,13 @@
     // 解锁即永久:已持久化的直接算解锁,新达成的补记
     const persistedSet = new Set(persisted);
     const unlocked = Badges.LIST.filter(b => persistedSet.has(b.id) || b.test(ctx));
-    const lockedCount = Badges.LIST.length - unlocked.length;
     const fresh = unlocked.filter(b => !persistedSet.has(b.id));
     if (fresh.length) {
-      await Store.addBadgeUnlocks(fresh.map(b => b.id));
-      fresh.forEach(function (b, i) {
+      const inserted = await Store.addBadgeUnlocks(fresh.map(b => b.id));
+      fresh.filter(b => inserted.includes(b.id)).forEach(function (b, i) {
         setTimeout(function () { Juice.badgeToast(b.icon, b.name); }, i * 700);
       });
-      Juice.bigBurst();
+      if (inserted.length) Juice.bigBurst();
     }
 
     // 监督员专属:颁发「一鸣惊人」
@@ -947,27 +949,20 @@
     $("#ach-fill").style.width = pct + "%";
     $("#ach-count").textContent = "已解锁 " + unlocked.length + " / " + Badges.LIST.length + " · " + pct + "%";
 
-    // 只展示已解锁的;未解锁的合并成一张"隐藏成就"卡
     const bgrid = $("#badge-grid");
     bgrid.innerHTML = "";
     // 纸墨主题用「金石版画」重绘图标,简白仍用原版
     const inkIcons = document.documentElement.classList.contains("theme-ink")
       ? (window.BadgeInkIcons || {}) : {};
-    for (const b of unlocked) {
+    const unlockedSet = new Set(unlocked);
+    for (const b of Badges.LIST) {
+      const earned = unlockedSet.has(b);
       const el = document.createElement("div");
-      el.className = "badge unlocked";
+      el.className = earned ? "badge unlocked" : "badge locked";
       el.innerHTML = '<div class="badge-icon">' + (inkIcons[b.id] || b.icon) + '</div>'
         + '<div class="badge-name">' + b.name + '</div>'
         + '<div class="badge-desc">' + b.desc + '</div>';
-      el.title = "已解锁";
-      bgrid.appendChild(el);
-    }
-    if (lockedCount > 0) {
-      const el = document.createElement("div");
-      el.className = "badge";
-      el.innerHTML = '<div class="badge-icon badge-q">?</div>'
-        + '<div class="badge-name">隐藏成就 × ' + lockedCount + '</div>'
-        + '<div class="badge-desc">该成就会在解锁后显示</div>';
+      el.title = earned ? "已解锁" : "未解锁";
       bgrid.appendChild(el);
     }
 

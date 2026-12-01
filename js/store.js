@@ -438,12 +438,18 @@ window.Store = (function () {
     },
 
     async addBadgeUnlocks(ids) {
-      if (!ids.length) return;
+      if (!ids.length) return [];
       if (mode === "local") {
-        cache.badges = [...new Set([...(cache.badges || []), ...ids])];
-        return save();
+        const badges = cache.badges || [];
+        const added = [...new Set(ids)].filter(id => !badges.includes(id));
+        cache.badges = badges.concat(added);
+        save();
+        return added;
       }
-      await sb(db.from("badge_unlocks").upsert(ids.map(id => ({ badge_id: id }))));
+      const rows = await sb(db.from("badge_unlocks")
+        .upsert(ids.map(id => ({ badge_id: id })), { ignoreDuplicates: true })
+        .select("badge_id"));
+      return rows.map(row => row.badge_id);
     },
 
   };

@@ -10,6 +10,13 @@ window.Badges = (function () {
   }
 
   const LIST = [
+    {
+      id: "welcome-back",
+      name: "回来看看",
+      desc: "记得常回来看看！",
+      icon: icon('<path d="m3 15 13-11 13 11M7 13v15h18V13M12 28V15l8-2v15"/><circle cx="17" cy="21" r="1"/>'),
+      test: ctx => ctx.readerVisit,
+    },
 
     // ---------- 书法系列:每日全清 ----------
     {
